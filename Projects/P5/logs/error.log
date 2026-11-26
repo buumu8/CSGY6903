@@ -1,0 +1,9 @@
+2026/11/26 05:01:53 [info] 2247#2247: *1 client 127.0.0.1 closed keepalive connection
+2026/11/26 05:04:10 [info] 2246#2246: *2 client 172.30.0.20 closed keepalive connection
+2026/11/26 05:07:07 [info] 2250#2250: *3 SSL_do_handshake() failed (SSL: error:0A000102:SSL routines::unsupported protocol) while SSL handshaking, client: 172.30.0.20, server: 0.0.0.0:443
+2026/11/26 05:25:54 [info] 2438#2438: *4 client sent no required SSL certificate while reading client request headers, client: 172.30.0.20, server: server, request: "GET / HTTP/1.1", host: "server"
+2026/11/26 05:40:29 [info] 2439#2439: *5 client 172.30.0.20 closed keepalive connection
+2026/11/26 05:48:56 [info] 2577#2577: *6 client SSL certificate verify error: (23:certificate revoked) while reading client request headers, client: 172.30.0.20, server: server, request: "GET / HTTP/1.1", host: "server"
+2026/11/26 05:50:08 [info] 2578#2578: *7 client 172.30.0.20 closed keepalive connection
+2026/11/26 05:53:15 [info] 2579#2579: *8 SSL_do_handshake() failed (SSL: error:0A000076:SSL routines::no suitable signature algorithm) while SSL handshaking, client: 172.30.0.20, server: 0.0.0.0:443
+2026/11/26 05:53:28 [info] 2580#2580: *9 SSL_do_handshake() failed (SSL: error:0A000102:SSL routines::unsupported protocol) while SSL handshaking, client: 172.30.0.20, server: 0.0.0.0:443

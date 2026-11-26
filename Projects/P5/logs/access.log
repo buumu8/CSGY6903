@@ -1,0 +1,6 @@
+127.0.0.1 [26/Nov/2026:05:01:53 +0000] "GET / HTTP/1.1" 200 proto=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 curve=X25519 client_verify=NONE client_dn="-" client_serial=-
+172.30.0.20 [26/Nov/2026:05:04:10 +0000] "GET / HTTP/1.1" 200 proto=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 curve=X25519 client_verify=NONE client_dn="-" client_serial=-
+172.30.0.20 [26/Nov/2026:05:25:54 +0000] "GET / HTTP/1.1" 400 proto=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 curve=X25519 client_verify=NONE client_dn="-" client_serial=-
+172.30.0.20 [26/Nov/2026:05:40:29 +0000] "GET / HTTP/1.1" 200 proto=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 curve=X25519 client_verify=SUCCESS client_dn="CN=client1" client_serial=A2F767725E8AC724645ACF78936C9D49
+172.30.0.20 [26/Nov/2026:05:48:56 +0000] "GET / HTTP/1.1" 400 proto=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 curve=X25519 client_verify=FAILED:certificate revoked client_dn="CN=client1" client_serial=A2F767725E8AC724645ACF78936C9D49
+172.30.0.20 [26/Nov/2026:05:50:08 +0000] "GET / HTTP/1.1" 200 proto=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 curve=X25519 client_verify=SUCCESS client_dn="CN=client2" client_serial=CD6574C22C4EF1ADF0F3539FA3237384

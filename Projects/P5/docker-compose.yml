@@ -1,0 +1,38 @@
+services:
+  server:
+    image: ubuntu:24.04
+    container_name: tls-server
+    hostname: server
+    command: sleep infinity
+    networks:
+      labnet:
+        ipv4_address: 172.30.0.10
+    ports:
+      - "8443:443" # optional: lets you open https://localhost:8443 in a Windows browser
+    volumes:
+      - ./shared:/shared
+      - ./logs:/lablogs
+      - pki-data:/pki # CA lives here (persists, not exposed to Windows)
+
+  client:
+    image: ubuntu:24.04
+    container_name: tls-client
+    hostname: client
+    command: sleep infinity
+    cap_add: [NET_ADMIN, NET_RAW] # required for tcpdump
+    networks:
+      labnet:
+        ipv4_address: 172.30.0.20
+    volumes:
+      - ./pcaps:/pcaps
+      - ./shared:/shared
+
+networks:
+  labnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+volumes:
+  pki-data:

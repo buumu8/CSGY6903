@@ -1,0 +1,81 @@
+No.     Time           Source                Destination           Protocol Length Info
+      1 0.000000       172.30.0.20           172.30.0.10           TCP      74     58034 → 443 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM TSval=3385086877 TSecr=0 WS=128
+
+Frame 1: 74 bytes on wire (592 bits), 74 bytes captured (592 bits)
+Ethernet II, Src: 56:38:f1:cc:cb:8d (56:38:f1:cc:cb:8d), Dst: 92:e5:5a:12:4a:9d (92:e5:5a:12:4a:9d)
+Internet Protocol Version 4, Src: 172.30.0.20, Dst: 172.30.0.10
+Transmission Control Protocol, Src Port: 58034, Dst Port: 443, Seq: 0, Len: 0
+
+No.     Time           Source                Destination           Protocol Length Info
+      2 0.000250       172.30.0.10           172.30.0.20           TCP      74     443 → 58034 [SYN, ACK] Seq=0 Ack=1 Win=65160 Len=0 MSS=1460 SACK_PERM TSval=20161805 TSecr=3385086877 WS=128
+
+Frame 2: 74 bytes on wire (592 bits), 74 bytes captured (592 bits)
+Ethernet II, Src: 92:e5:5a:12:4a:9d (92:e5:5a:12:4a:9d), Dst: 56:38:f1:cc:cb:8d (56:38:f1:cc:cb:8d)
+Internet Protocol Version 4, Src: 172.30.0.10, Dst: 172.30.0.20
+Transmission Control Protocol, Src Port: 443, Dst Port: 58034, Seq: 0, Ack: 1, Len: 0
+
+No.     Time           Source                Destination           Protocol Length Info
+      3 0.000263       172.30.0.20           172.30.0.10           TCP      66     58034 → 443 [ACK] Seq=1 Ack=1 Win=64256 Len=0 TSval=3385086877 TSecr=20161805
+
+Frame 3: 66 bytes on wire (528 bits), 66 bytes captured (528 bits)
+Ethernet II, Src: 56:38:f1:cc:cb:8d (56:38:f1:cc:cb:8d), Dst: 92:e5:5a:12:4a:9d (92:e5:5a:12:4a:9d)
+Internet Protocol Version 4, Src: 172.30.0.20, Dst: 172.30.0.10
+Transmission Control Protocol, Src Port: 58034, Dst Port: 443, Seq: 1, Ack: 1, Len: 0
+
+No.     Time           Source                Destination           Protocol Length Info
+      4 0.002824       172.30.0.20           172.30.0.10           TLSv1.2  283    Client Hello (SNI=server)
+
+Frame 4: 283 bytes on wire (2264 bits), 283 bytes captured (2264 bits)
+Ethernet II, Src: 56:38:f1:cc:cb:8d (56:38:f1:cc:cb:8d), Dst: 92:e5:5a:12:4a:9d (92:e5:5a:12:4a:9d)
+Internet Protocol Version 4, Src: 172.30.0.20, Dst: 172.30.0.10
+Transmission Control Protocol, Src Port: 58034, Dst Port: 443, Seq: 1, Ack: 1, Len: 217
+Transport Layer Security
+
+No.     Time           Source                Destination           Protocol Length Info
+      5 0.002910       172.30.0.10           172.30.0.20           TCP      66     443 → 58034 [ACK] Seq=1 Ack=218 Win=65024 Len=0 TSval=20161808 TSecr=3385086880
+
+Frame 5: 66 bytes on wire (528 bits), 66 bytes captured (528 bits)
+Ethernet II, Src: 92:e5:5a:12:4a:9d (92:e5:5a:12:4a:9d), Dst: 56:38:f1:cc:cb:8d (56:38:f1:cc:cb:8d)
+Internet Protocol Version 4, Src: 172.30.0.10, Dst: 172.30.0.20
+Transmission Control Protocol, Src Port: 443, Dst Port: 58034, Seq: 1, Ack: 218, Len: 0
+
+No.     Time           Source                Destination           Protocol Length Info
+      6 0.003847       172.30.0.10           172.30.0.20           TLSv1.2  73     Alert (Level: Fatal, Description: Protocol Version)
+
+Frame 6: 73 bytes on wire (584 bits), 73 bytes captured (584 bits)
+Ethernet II, Src: 92:e5:5a:12:4a:9d (92:e5:5a:12:4a:9d), Dst: 56:38:f1:cc:cb:8d (56:38:f1:cc:cb:8d)
+Internet Protocol Version 4, Src: 172.30.0.10, Dst: 172.30.0.20
+Transmission Control Protocol, Src Port: 443, Dst Port: 58034, Seq: 1, Ack: 218, Len: 7
+Transport Layer Security
+
+No.     Time           Source                Destination           Protocol Length Info
+      7 0.003868       172.30.0.20           172.30.0.10           TCP      66     58034 → 443 [ACK] Seq=218 Ack=8 Win=64256 Len=0 TSval=3385086881 TSecr=20161809
+
+Frame 7: 66 bytes on wire (528 bits), 66 bytes captured (528 bits)
+Ethernet II, Src: 56:38:f1:cc:cb:8d (56:38:f1:cc:cb:8d), Dst: 92:e5:5a:12:4a:9d (92:e5:5a:12:4a:9d)
+Internet Protocol Version 4, Src: 172.30.0.20, Dst: 172.30.0.10
+Transmission Control Protocol, Src Port: 58034, Dst Port: 443, Seq: 218, Ack: 8, Len: 0
+
+No.     Time           Source                Destination           Protocol Length Info
+      8 0.004468       172.30.0.10           172.30.0.20           TCP      66     443 → 58034 [FIN, ACK] Seq=8 Ack=218 Win=65024 Len=0 TSval=20161810 TSecr=3385086881
+
+Frame 8: 66 bytes on wire (528 bits), 66 bytes captured (528 bits)
+Ethernet II, Src: 92:e5:5a:12:4a:9d (92:e5:5a:12:4a:9d), Dst: 56:38:f1:cc:cb:8d (56:38:f1:cc:cb:8d)
+Internet Protocol Version 4, Src: 172.30.0.10, Dst: 172.30.0.20
+Transmission Control Protocol, Src Port: 443, Dst Port: 58034, Seq: 8, Ack: 218, Len: 0
+
+No.     Time           Source                Destination           Protocol Length Info
+      9 0.009226       172.30.0.20           172.30.0.10           TCP      66     58034 → 443 [FIN, ACK] Seq=218 Ack=9 Win=64256 Len=0 TSval=3385086886 TSecr=20161810
+
+Frame 9: 66 bytes on wire (528 bits), 66 bytes captured (528 bits)
+Ethernet II, Src: 56:38:f1:cc:cb:8d (56:38:f1:cc:cb:8d), Dst: 92:e5:5a:12:4a:9d (92:e5:5a:12:4a:9d)
+Internet Protocol Version 4, Src: 172.30.0.20, Dst: 172.30.0.10
+Transmission Control Protocol, Src Port: 58034, Dst Port: 443, Seq: 218, Ack: 9, Len: 0
+
+No.     Time           Source                Destination           Protocol Length Info
+     10 0.009385       172.30.0.10           172.30.0.20           TCP      66     443 → 58034 [ACK] Seq=9 Ack=219 Win=65024 Len=0 TSval=20161814 TSecr=3385086886
+
+Frame 10: 66 bytes on wire (528 bits), 66 bytes captured (528 bits)
+Ethernet II, Src: 92:e5:5a:12:4a:9d (92:e5:5a:12:4a:9d), Dst: 56:38:f1:cc:cb:8d (56:38:f1:cc:cb:8d)
+Internet Protocol Version 4, Src: 172.30.0.10, Dst: 172.30.0.20
+Transmission Control Protocol, Src Port: 443, Dst Port: 58034, Seq: 9, Ack: 219, Len: 0
