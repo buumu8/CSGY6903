@@ -1,0 +1,1360 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{float}
+\floatplacement{figure}{H}
+\usepackage{adjustbox}
+\makeatletter
+\def\pandocbounded#1{\adjustbox{max width=\linewidth,max totalheight=0.45\textheight}{#1}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Project Report: TLS with PKI and Mutual TLS},
+  pdfauthor={Jettapol Tuetrakul (jt5326@nyu.edu)},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Project Report: TLS with PKI and Mutual TLS}
+\author{Jettapol Tuetrakul (jt5326@nyu.edu)}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\protect\phantomsection\label{574f5535-6c9b-4623-aeca-78573900d0ed}
+\section{Introduction}\label{introduction}
+
+In this lab we built a small HTTPS web service and secured it in four
+stages:
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{TLS 1.3} using a self-signed ECC certificate.
+\item
+  \textbf{A private PKI} (our own Certificate Authority, CA) built with
+  easy-rsa using ECC.
+\item
+  \textbf{Mutual TLS (mTLS)}, where the client must also prove its
+  identity with a certificate.
+\item
+  \textbf{Certificate revocation}, where a revoked client certificate is
+  rejected using a Certificate Revocation List (CRL).
+\end{enumerate}
+
+For every step we show the commands we ran, a screenshot as evidence,
+and a short explanation. All traffic was captured with tcpdump on the
+client and analysed in Wireshark.
+
+\protect\phantomsection\label{70468155-fb11-4f54-b6d0-3aa4211cff57}
+\section{Lab Environment (Step 1)}\label{lab-environment-step-1}
+
+The handout asks for two Linux virtual machines. We used two Ubuntu
+24.04 \textbf{Docker containers} on Docker Desktop for Windows instead.
+Each container has its own hostname, IP address and network stack, so
+for this lab it behaves like a separate machine. Both are connected to a
+private network \texttt{172.30.0.0/24}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{The two lab machines.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Role
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Container
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hostname
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+IP address
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Main software
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Role
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Container
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hostname
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+IP address
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Main software
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Server & tls-server & server & 172.30.0.10 & NGINX, easy-rsa, OpenSSL \\
+Client & tls-client & client & 172.30.0.20 & cURL, tcpdump, OpenSSL \\
+\end{longtable}
+
+Some folders are shared with Windows so that captures and logs are saved
+outside the containers:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Shared folders and their purpose.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Windows folder
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mounted at
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Purpose
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Windows folder
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mounted at
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Purpose
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+pcaps & client: /pcaps & Packet captures and the TLS key log \\
+shared & both: /shared & Passing certificates between machines \\
+logs & server: /lablogs & NGINX access and error logs \\
+(Docker volume pki-data) & server: /pki & CA files, deliberately not
+shared with Windows \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{services}\KeywordTok{:}
+\AttributeTok{  }\FunctionTok{server}\KeywordTok{:}
+\AttributeTok{    }\FunctionTok{image}\KeywordTok{:}\AttributeTok{ ubuntu:24.04}
+\AttributeTok{    }\FunctionTok{container\_name}\KeywordTok{:}\AttributeTok{ tls{-}server}
+\AttributeTok{    }\FunctionTok{hostname}\KeywordTok{:}\AttributeTok{ server}
+\AttributeTok{    }\FunctionTok{command}\KeywordTok{:}\AttributeTok{ sleep infinity}
+\AttributeTok{    }\FunctionTok{networks}\KeywordTok{:}
+\AttributeTok{      }\FunctionTok{labnet}\KeywordTok{:}\AttributeTok{ }\KeywordTok{\{}\AttributeTok{ }\FunctionTok{ipv4\_address}\KeywordTok{:}\FunctionTok{ }\AttributeTok{172.30.0.10 }\KeywordTok{\}}
+\AttributeTok{    }\FunctionTok{volumes}\KeywordTok{:}\AttributeTok{ }\KeywordTok{[}\AttributeTok{ }\StringTok{"./shared:/shared"}\KeywordTok{,}\AttributeTok{ }\StringTok{"./logs:/lablogs"}\KeywordTok{,}\AttributeTok{ }\StringTok{"pki{-}data:/pki"}\AttributeTok{ }\KeywordTok{]}
+\AttributeTok{  }\FunctionTok{client}\KeywordTok{:}
+\AttributeTok{    }\FunctionTok{image}\KeywordTok{:}\AttributeTok{ ubuntu:24.04}
+\AttributeTok{    }\FunctionTok{container\_name}\KeywordTok{:}\AttributeTok{ tls{-}client}
+\AttributeTok{    }\FunctionTok{hostname}\KeywordTok{:}\AttributeTok{ client}
+\AttributeTok{    }\FunctionTok{command}\KeywordTok{:}\AttributeTok{ sleep infinity}
+\AttributeTok{    }\FunctionTok{cap\_add}\KeywordTok{:}\AttributeTok{ }\KeywordTok{[}\AttributeTok{ NET\_ADMIN}\KeywordTok{,}\AttributeTok{ NET\_RAW }\KeywordTok{]}\AttributeTok{   }\CommentTok{\# needed by tcpdump}
+\AttributeTok{    }\FunctionTok{networks}\KeywordTok{:}
+\AttributeTok{      }\FunctionTok{labnet}\KeywordTok{:}\AttributeTok{ }\KeywordTok{\{}\AttributeTok{ }\FunctionTok{ipv4\_address}\KeywordTok{:}\FunctionTok{ }\AttributeTok{172.30.0.20 }\KeywordTok{\}}
+\AttributeTok{    }\FunctionTok{volumes}\KeywordTok{:}\AttributeTok{ }\KeywordTok{[}\AttributeTok{ }\StringTok{"./pcaps:/pcaps"}\KeywordTok{,}\AttributeTok{ }\StringTok{"./shared:/shared"}\AttributeTok{ }\KeywordTok{]}
+\FunctionTok{networks}\KeywordTok{:}
+\AttributeTok{  }\FunctionTok{labnet}\KeywordTok{:}
+\AttributeTok{    }\FunctionTok{ipam}\KeywordTok{:}\AttributeTok{ }\KeywordTok{\{}\AttributeTok{ }\FunctionTok{config}\KeywordTok{:}\FunctionTok{ }\KeywordTok{[}\AttributeTok{ }\KeywordTok{\{}\AttributeTok{ }\FunctionTok{subnet}\KeywordTok{:}\FunctionTok{ }\AttributeTok{172.30.0.0/24 }\KeywordTok{\}}\AttributeTok{ }\KeywordTok{]}\AttributeTok{ }\KeywordTok{\}}
+\FunctionTok{volumes}\KeywordTok{:}
+\AttributeTok{  }\FunctionTok{pki{-}data}\KeywordTok{:}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Both lab machines
+(tls-server and tls-client) running in Docker
+(S1)}]{screenshots/S1.png}}
+\caption{Both lab machines (tls-server and tls-client) running in Docker
+(S1)}
+\end{figure}
+
+\protect\phantomsection\label{a49a2fad-8607-4eaa-a5f2-2a4c55af651f}
+\section{Software Installation (Steps 2 and
+3)}\label{software-installation-steps-2-and-3}
+
+\subsection{Server: NGINX and easy-rsa (Step
+2)}\label{server-nginx-and-easy-rsa-step-2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{apt}\NormalTok{ update}
+\ExtensionTok{apt}\NormalTok{ install }\AttributeTok{{-}y}\NormalTok{ nginx easy{-}rsa openssl curl nano}
+\ExtensionTok{nginx} \AttributeTok{{-}v}
+\FunctionTok{ls}\NormalTok{ /usr/share/easy{-}rsa/}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={NGINX version and
+easy-rsa files installed on the server (S2)}]{screenshots/S2.png}}
+\caption{NGINX version and easy-rsa files installed on the server (S2)}
+\end{figure}
+
+\subsection{Client: cURL and tcpdump (Step
+3)}\label{client-curl-and-tcpdump-step-3}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{apt}\NormalTok{ update}
+\ExtensionTok{apt}\NormalTok{ install }\AttributeTok{{-}y}\NormalTok{ curl tcpdump openssl iputils{-}ping nano}
+\ExtensionTok{curl} \AttributeTok{{-}{-}version} \KeywordTok{|} \FunctionTok{head} \AttributeTok{{-}1}
+\ExtensionTok{tcpdump} \AttributeTok{{-}{-}version} \KeywordTok{|} \FunctionTok{head} \AttributeTok{{-}1}
+\FunctionTok{ping} \AttributeTok{{-}c}\NormalTok{ 3 server}
+\end{Highlighting}
+\end{Shaded}
+
+The successful ping shows the client can reach the server by its
+hostname.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={cURL and tcpdump
+installed on the client, and ping to the server
+(S3)}]{screenshots/S3.png}}
+\caption{cURL and tcpdump installed on the client, and ping to the
+server (S3)}
+\end{figure}
+
+\protect\phantomsection\label{1f96bb15-fcbc-4ed5-9b6b-fd6ddd20c6ff}
+\section{TLS with a Self-Signed ECC Certificate (Step
+4)}\label{tls-with-a-self-signed-ecc-certificate-step-4}
+
+\subsection{Basic website (Step 4a)}\label{basic-website-step-4a}
+
+We created a simple HTML page and removed the default NGINX site.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{mkdir} \AttributeTok{{-}p}\NormalTok{ /var/www/tls{-}lab}
+\FunctionTok{cat} \OperatorTok{\textgreater{}}\NormalTok{ /var/www/tls{-}lab/index.html }\OperatorTok{\textless{}\textless{}\textquotesingle{}EOF\textquotesingle{}}
+\StringTok{\textless{}h1\textgreater{}Hello from the TLS Lab server!\textless{}/h1\textgreater{}\textless{}p\textgreater{}Team: YourTeam\textless{}/p\textgreater{}}
+\OperatorTok{EOF}
+\FunctionTok{rm} \AttributeTok{{-}f}\NormalTok{ /etc/nginx/sites{-}enabled/default}
+\end{Highlighting}
+\end{Shaded}
+
+The page being served is shown in S5 and S6.
+
+\subsection{Self-signed ECC certificate (Step
+4b)}\label{self-signed-ecc-certificate-step-4b}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{mkdir} \AttributeTok{{-}p}\NormalTok{ /etc/nginx/ssl/selfsigned }\KeywordTok{\&\&} \BuiltInTok{cd}\NormalTok{ /etc/nginx/ssl/selfsigned}
+\ExtensionTok{openssl}\NormalTok{ req }\AttributeTok{{-}x509} \AttributeTok{{-}newkey}\NormalTok{ ec }\AttributeTok{{-}pkeyopt}\NormalTok{ ec\_paramgen\_curve:prime256v1 }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}sha256} \AttributeTok{{-}days}\NormalTok{ 365 }\AttributeTok{{-}nodes} \AttributeTok{{-}keyout}\NormalTok{ server.key }\AttributeTok{{-}out}\NormalTok{ server.crt }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}subj} \StringTok{"/O=TLS Lab/CN=server"} \DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}addext} \StringTok{"subjectAltName=DNS:server,DNS:localhost,IP:172.30.0.10"}
+\FunctionTok{chmod}\NormalTok{ 600 server.key}
+\end{Highlighting}
+\end{Shaded}
+
+What the options mean:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{-newkey\ ec} with \texttt{prime256v1}: create an \textbf{ECC}
+  key on curve \textbf{P-256} instead of RSA.
+\item
+  \texttt{-x509}: produce a finished certificate signed by its own key
+  (\textbf{self-signed}).
+\item
+  \texttt{-sha256}: the signature uses ECDSA with SHA-256.
+\item
+  \texttt{-nodes}: the key has no passphrase, so NGINX can start without
+  a person typing one.
+\item
+  \texttt{subjectAltName}: the names the certificate is valid for. cURL
+  checks this against the hostname \texttt{server}.
+\end{itemize}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Self-signed
+certificate: EC public key on P-256, signature ecdsa-with-SHA256,
+Subject equal to Issuer (S4)}]{screenshots/S4.png}}
+\caption{Self-signed certificate: EC public key on P-256, signature
+ecdsa-with-SHA256, Subject equal to Issuer (S4)}
+\end{figure}
+
+Because Subject and Issuer are the same, nobody vouches for this
+certificate except the server itself. The client therefore has to be
+given a copy of it to trust it (the \texttt{-\/-cacert} option in Step
+5).
+
+\protect\phantomsection\label{93279267-502e-4612-8cce-34a8059d7174}
+\subsection{HTTPS with TLS 1.3 only (Step
+4c)}\label{https-with-tls-13-only-step-4c}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{server} \OperatorTok{\{}
+    \DataTypeTok{listen} \DecValTok{443} \KeywordTok{ssl}\OperatorTok{;}
+    \DataTypeTok{server\_name}\NormalTok{ server}\OperatorTok{;}
+    \DataTypeTok{ssl\_certificate}\NormalTok{     /etc/nginx/}\KeywordTok{ssl}\NormalTok{/selfsigned/server.crt}\OperatorTok{;}
+    \DataTypeTok{ssl\_certificate\_key}\NormalTok{ /etc/nginx/}\KeywordTok{ssl}\NormalTok{/selfsigned/server.key}\OperatorTok{;}
+    \DataTypeTok{ssl\_protocols}\NormalTok{       TLSv1.}\DecValTok{3}\OperatorTok{;}          \CommentTok{\# only TLS 1.3 allowed}
+    \DataTypeTok{root}\NormalTok{  /var/www/tls{-}lab}\OperatorTok{;}
+    \DataTypeTok{index}\NormalTok{ index.html}\OperatorTok{;}
+    \DataTypeTok{access\_log}\NormalTok{ /lablogs/access.log tlslab}\OperatorTok{;}
+    \DataTypeTok{error\_log}\NormalTok{  /lablogs/error.log  info}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+The line \texttt{ssl\_protocols\ TLSv1.3;} makes the server refuse TLS
+1.2 and older. We also defined a custom log format (\texttt{tlslab})
+that records the TLS version, cipher, and client certificate details for
+every request. This helps in Steps 7 and 8.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={NGINX
+configuration, successful syntax test, and local HTTPS request
+(S5)}]{screenshots/S5.png}}
+\caption{NGINX configuration, successful syntax test, and local HTTPS
+request (S5)}
+\end{figure}
+
+To prove that older versions are rejected, we forced cURL to use TLS
+1.2:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{curl} \AttributeTok{{-}v} \AttributeTok{{-}{-}tlsv1.2} \AttributeTok{{-}{-}tls{-}max}\NormalTok{ 1.2 }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}cacert}\NormalTok{ /shared/selfsigned/server.crt https://server/}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={A TLS 1.2
+connection is refused with a protocol version alert
+(S8)}]{screenshots/S8.png}}
+\caption{A TLS 1.2 connection is refused with a protocol version alert
+(S8)}
+\end{figure}
+
+The capture \texttt{02\_tls12\_rejected.pcap} confirms this. The client
+sends a Client Hello offering only TLS 1.2, and the server immediately
+answers with \textbf{Alert (Fatal, Protocol Version)}. No certificate or
+data is sent.
+
+\protect\phantomsection\label{8556e6b1-49b6-4c96-a85a-7188035751d7}
+\section{Capturing and Analysing TLS 1.3 (Step
+5)}\label{capturing-and-analysing-tls-13-step-5}
+
+\subsection{Capture and secure request (Steps 5a to
+5c)}\label{capture-and-secure-request-steps-5a-to-5c}
+
+TLS 1.3 encrypts most of the handshake, including the server
+certificate. To let Wireshark show these messages, we told cURL to save
+its session keys to a key log file:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{export} \VariableTok{SSLKEYLOGFILE}\OperatorTok{=}\NormalTok{/pcaps/sslkeys.log}
+\end{Highlighting}
+\end{Shaded}
+
+Then we used two terminals on the client:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Terminal 1 (5a): start the capture}
+\ExtensionTok{tcpdump} \AttributeTok{{-}i}\NormalTok{ eth0 }\AttributeTok{{-}nn} \AttributeTok{{-}U} \AttributeTok{{-}Z}\NormalTok{ root }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}w}\NormalTok{ /pcaps/01\_tls13\_selfsigned.pcap }\StringTok{\textquotesingle{}tcp port 443\textquotesingle{}}
+
+\CommentTok{\# Terminal 2 (5b): make the secure request}
+\ExtensionTok{curl} \AttributeTok{{-}v} \AttributeTok{{-}{-}cacert}\NormalTok{ /shared/selfsigned/server.crt https://server/}
+
+\CommentTok{\# Terminal 1 (5c): press Ctrl+C to stop the capture}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={tcpdump started and
+stopped, with the number of packets captured (S7)}]{screenshots/S7.png}}
+\caption{tcpdump started and stopped, with the number of packets
+captured (S7)}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={cURL verbose
+output: TLS 1.3 negotiated, certificate verified, HTTP 200 returned
+(S6)}]{screenshots/S6.png}}
+\caption{cURL verbose output: TLS 1.3 negotiated, certificate verified,
+HTTP 200 returned (S6)}
+\end{figure}
+
+The cURL output shows:
+
+\begin{itemize}
+\tightlist
+\item
+  The protocol is \textbf{TLSv1.3} with cipher
+  \textbf{TLS\_AES\_256\_GCM\_SHA384}.
+\item
+  The key exchange group is \textbf{X25519}.
+\item
+  The certificate subject is \texttt{CN=server}, and "SSL certificate
+  verify ok" is printed.
+\item
+  The response is \texttt{HTTP/1.1\ 200\ OK} with our web page.
+\end{itemize}
+
+\protect\phantomsection\label{5b7886bb-ac32-4694-9fc1-d442533478af}
+\subsection{Wireshark analysis (Step
+5d)}\label{wireshark-analysis-step-5d}
+
+We opened \texttt{01\_tls13\_selfsigned.pcap} in Wireshark and loaded
+\texttt{sslkeys.log} under Edit \textgreater{} Preferences
+\textgreater{} Protocols \textgreater{} TLS \textgreater{}
+(Pre)-Master-Secret log filename. The display filter
+\texttt{tls.handshake} shows only handshake messages.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{TLS 1.3 handshake in
+01\_tls13\_selfsigned.pcap.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Frame
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Direction
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Message
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What we observed
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Frame
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Direction
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Message
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What we observed
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1-3 & C and S & TCP 3-way handshake & Connection to port 443 \\
+4 & C to S & Client Hello & SNI = server; supported\_versions includes
+TLS 1.3; key\_share sent \\
+7 & S to C & Server Hello, Encrypted Extensions, Certificate,
+Certificate Verify, Finished & Server picks TLS 1.3; certificate CN =
+server, EC key on P-256 \\
+9 & C to S & Finished & Handshake complete after one round trip \\
+later & S to C & 2 x New Session Ticket & Tickets for faster
+reconnection \\
+later & both & HTTP GET / and HTTP 200 OK & Visible only after
+decryption \\
+last & both & close\_notify alert, TCP FIN & Clean shutdown \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Client Hello:
+supported\_versions and key\_share extensions
+(S9)}]{screenshots/S9.png}}
+\caption{Client Hello: supported\_versions and key\_share extensions
+(S9)}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Server Hello: TLS
+1.3 (0x0304) selected and cipher suite chosen
+(S10)}]{screenshots/S10.png}}
+\caption{Server Hello: TLS 1.3 (0x0304) selected and cipher suite chosen
+(S10)}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Decrypted
+Certificate and Certificate Verify: CN=server, P-256 key,
+ecdsa\_secp256r1\_sha256 signature (S11)}]{screenshots/S11.png}}
+\caption{Decrypted Certificate and Certificate Verify: CN=server, P-256
+key, ecdsa\_secp256r1\_sha256 signature (S11)}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Decrypted
+application data showing the HTTP 200 OK response
+(S12)}]{screenshots/S12.png}}
+\caption{Decrypted application data showing the HTTP 200 OK response
+(S12)}
+\end{figure}
+
+Key observations:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The TLS version is in an extension.} The record header still
+  says "TLS 1.2" (0x0303) for compatibility with old network devices.
+  The real version is in the \texttt{supported\_versions} extension,
+  which the Server Hello sets to TLS 1.3 (0x0304).
+\item
+  \textbf{The handshake takes one round trip.} The client sends its key
+  share in the first message, so the server can start encrypting right
+  after its Server Hello.
+\item
+  \textbf{The certificate is encrypted.} Without the key log, everything
+  after the Server Hello appears only as "Application Data". An
+  eavesdropper cannot see which certificate the server sent.
+\item
+  \textbf{The server proves it owns its key.} The Certificate Verify
+  message is signed with the server\textquotesingle s private ECC key
+  using \texttt{ecdsa\_secp256r1\_sha256}.
+\end{itemize}
+
+\protect\phantomsection\label{3c136aca-4f32-4dfb-abbd-edb9e2eca530}
+\section{Building a PKI and Enabling mTLS (Step
+6)}\label{building-a-pki-and-enabling-mtls-step-6}
+
+\subsection{Creating the CA with easy-rsa (Step
+6a)}\label{creating-the-ca-with-easy-rsa-step-6a}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{make{-}cadir}\NormalTok{ /pki/ca }\KeywordTok{\&\&} \BuiltInTok{cd}\NormalTok{ /pki/ca}
+\BuiltInTok{export} \VariableTok{EASYRSA\_ALGO}\OperatorTok{=}\NormalTok{ec }\VariableTok{EASYRSA\_CURVE}\OperatorTok{=}\NormalTok{secp384r1 }\VariableTok{EASYRSA\_DIGEST}\OperatorTok{=}\NormalTok{sha384}
+\ExtensionTok{./easyrsa}\NormalTok{ init{-}pki}
+\ExtensionTok{./easyrsa}\NormalTok{ build{-}ca          }\CommentTok{\# protected with a passphrase}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{EASYRSA\_ALGO=ec} makes easy-rsa create ECC keys.
+\item
+  \texttt{secp384r1} (P-384) is a stronger curve than the P-256 used
+  earlier, which is a sensible choice for a CA that signs every other
+  certificate.
+\item
+  The CA key is protected by a passphrase, so it can only be used when
+  someone types it.
+\end{itemize}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={CA created: P-384
+key, ecdsa-with-SHA384 signature, CA:TRUE (S13)}]{screenshots/S13.png}}
+\caption{CA created: P-384 key, ecdsa-with-SHA384 signature, CA:TRUE
+(S13)}
+\end{figure}
+
+\subsection{Issuing server and client certificates (Step
+6b)}\label{issuing-server-and-client-certificates-step-6b}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./easyrsa} \AttributeTok{{-}{-}subject{-}alt{-}name}\OperatorTok{=}\StringTok{"DNS:server,IP:172.30.0.10"} \DataTypeTok{\textbackslash{}}
+\NormalTok{  build{-}server{-}full server nopass}
+\ExtensionTok{./easyrsa}\NormalTok{ build{-}client{-}full client1 nopass}
+\ExtensionTok{openssl}\NormalTok{ verify }\AttributeTok{{-}CAfile}\NormalTok{ pki/ca.crt pki/issued/server.crt }\DataTypeTok{\textbackslash{}}
+\NormalTok{  pki/issued/client1.crt}
+\FunctionTok{cat}\NormalTok{ pki/index.txt}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Server and client1
+certificates issued and verified against the CA
+(S14)}]{screenshots/S14.png}}
+\caption{Server and client1 certificates issued and verified against the
+CA (S14)}
+\end{figure}
+
+\texttt{openssl\ verify} returns OK for both, which means both
+certificates were signed by our CA. The file \texttt{index.txt} is the
+CA\textquotesingle s record of every certificate it has issued. A
+\texttt{V} at the start of a line means "valid".
+
+The files were then copied: \texttt{server.crt}, \texttt{server.key} and
+\texttt{ca.crt} went to NGINX, and \texttt{client1.crt},
+\texttt{client1.key} and \texttt{ca.crt} went to the client through the
+shared folder. To keep the lab simple, the CA generated the
+client\textquotesingle s key. In a real system the client would create
+its own key and send only a certificate request (CSR), so the private
+key never leaves the client.
+
+\protect\phantomsection\label{5e6e1c3d-36c2-45c2-b37b-01b270811bbc}
+\subsection{Requiring client certificates in NGINX (Step
+6c)}\label{requiring-client-certificates-in-nginx-step-6c}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{server} \OperatorTok{\{}
+    \DataTypeTok{listen} \DecValTok{443} \KeywordTok{ssl}\OperatorTok{;}
+    \DataTypeTok{server\_name}\NormalTok{ server}\OperatorTok{;}
+    \DataTypeTok{ssl\_certificate}\NormalTok{        /etc/nginx/}\KeywordTok{ssl}\NormalTok{/mtls/server.crt}\OperatorTok{;}
+    \DataTypeTok{ssl\_certificate\_key}\NormalTok{    /etc/nginx/}\KeywordTok{ssl}\NormalTok{/mtls/server.key}\OperatorTok{;}
+    \DataTypeTok{ssl\_protocols}\NormalTok{          TLSv1.}\DecValTok{3}\OperatorTok{;}
+    \DataTypeTok{ssl\_client\_certificate}\NormalTok{ /etc/nginx/}\KeywordTok{ssl}\NormalTok{/mtls/ca.crt}\OperatorTok{;}
+    \DataTypeTok{ssl\_verify\_client}      \KeywordTok{on}\OperatorTok{;}
+    \DataTypeTok{ssl\_verify\_depth}       \DecValTok{1}\OperatorTok{;}
+    \DataTypeTok{root}\NormalTok{  /var/www/tls{-}lab}\OperatorTok{;}
+    \DataTypeTok{index}\NormalTok{ index.html}\OperatorTok{;}
+    \DataTypeTok{access\_log}\NormalTok{ /lablogs/access.log tlslab}\OperatorTok{;}
+    \DataTypeTok{error\_log}\NormalTok{  /lablogs/error.log  info}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\caption{New NGINX directives for mTLS.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Directive
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Directive
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ssl\_certificate / ssl\_certificate\_key & Server certificate now issued
+by our CA \\
+ssl\_client\_certificate & Only trust client certificates signed by this
+CA \\
+ssl\_verify\_client on & A client certificate is required \\
+ssl\_verify\_depth 1 & Client certificate must be signed directly by our
+CA \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={NGINX mTLS
+configuration and successful reload (S15)}]{screenshots/S15.png}}
+\caption{NGINX mTLS configuration and successful reload (S15)}
+\end{figure}
+
+\protect\phantomsection\label{668e1fff-a489-4fcf-949a-61c7ac78c33c}
+\section{Testing mTLS (Step 7)}\label{testing-mtls-step-7}
+
+\subsection{Connecting without a client certificate (Steps 7a and
+7b)}\label{connecting-without-a-client-certificate-steps-7a-and-7b}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{tcpdump} \AttributeTok{{-}i}\NormalTok{ eth0 }\AttributeTok{{-}nn} \AttributeTok{{-}U} \AttributeTok{{-}Z}\NormalTok{ root }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}w}\NormalTok{ /pcaps/03\_mtls\_no\_client\_cert.pcap }\StringTok{\textquotesingle{}tcp port 443\textquotesingle{}}
+\ExtensionTok{curl} \AttributeTok{{-}v} \AttributeTok{{-}{-}cacert}\NormalTok{ /shared/client1/ca.crt https://server/}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Request without a
+client certificate: HTTP 400, "No required SSL certificate was sent"
+(S16)}]{screenshots/S16.png}}
+\caption{Request without a client certificate: HTTP 400, "No required
+SSL certificate was sent" (S16)}
+\end{figure}
+
+The server logs explain the rejection:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{error.log : client sent no required SSL certificate while}
+\NormalTok{            reading client request headers}
+\NormalTok{access.log: "GET / HTTP/1.1" 400 proto=TLSv1.3 ...}
+\NormalTok{            client\_verify=NONE client\_dn=""}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={NGINX error and
+access logs for the request without a certificate
+(S17)}]{screenshots/S17.png}}
+\caption{NGINX error and access logs for the request without a
+certificate (S17)}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Wireshark: server
+sends Certificate Request; client answers with an empty Certificate
+(S18)}]{screenshots/S18.png}}
+\caption{Wireshark: server sends Certificate Request; client answers
+with an empty Certificate (S18)}
+\end{figure}
+
+In the capture, the server\textquotesingle s first flight now contains a
+\textbf{Certificate Request} (frame 7). The client replies with a
+Certificate message whose length is \textbf{0}, and it sends no
+Certificate Verify (frame 9). NGINX still completes the TLS handshake,
+then refuses the request at the HTTP level with a 400 error. This lets
+it show a readable error page instead of just dropping the connection.
+The TCP reset at the end (frame 17) is normal: cURL closed its socket
+while the server\textquotesingle s close message was still arriving.
+
+\subsection{Connecting with a client certificate (Steps 7c and
+7d)}\label{connecting-with-a-client-certificate-steps-7c-and-7d}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{tcpdump} \AttributeTok{{-}i}\NormalTok{ eth0 }\AttributeTok{{-}nn} \AttributeTok{{-}U} \AttributeTok{{-}Z}\NormalTok{ root }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}w}\NormalTok{ /pcaps/04\_mtls\_with\_client\_cert.pcap }\StringTok{\textquotesingle{}tcp port 443\textquotesingle{}}
+\ExtensionTok{curl} \AttributeTok{{-}v} \AttributeTok{{-}{-}cacert}\NormalTok{ /shared/client1/ca.crt }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}cert}\NormalTok{ /shared/client1/client1.crt }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}key}\NormalTok{  /shared/client1/client1.key https://server/}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Request with
+client1\textquotesingle s certificate: HTTP 200 OK
+(S19)}]{screenshots/S19.png}}
+\caption{Request with client1\textquotesingle s certificate: HTTP 200 OK
+(S19)}
+\end{figure}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{access.log: "GET / HTTP/1.1" 200 proto=TLSv1.3 ...}
+\NormalTok{            client\_verify=SUCCESS client\_dn="CN=client1"}
+\NormalTok{            client\_serial=A2F767725E8AC724645ACF78936C9D49}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Access log showing
+client\_verify=SUCCESS and CN=client1 (S20)}]{screenshots/S20.png}}
+\caption{Access log showing client\_verify=SUCCESS and CN=client1 (S20)}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Wireshark: client
+sends its Certificate (CN=client1) and Certificate Verify
+(S21)}]{screenshots/S21.png}}
+\caption{Wireshark: client sends its Certificate (CN=client1) and
+Certificate Verify (S21)}
+\end{figure}
+
+\begin{longtable}[]{@{}lll@{}}
+\caption{Comparison of the two mTLS tests.}\tabularnewline
+\toprule\noalign{}
+& No client certificate (pcap 03) & With client1 (pcap 04) \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+& No client certificate (pcap 03) & With client1 (pcap 04) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Server sends Certificate Request & Yes & Yes \\
+Client Certificate message & Empty (length 0) & Contains CN=client1 \\
+Client Certificate Verify & Not sent & Sent, signed with client key \\
+TLS handshake completes & Yes & Yes \\
+HTTP result & 400 Bad Request & 200 OK \\
+Log client\_verify & NONE & SUCCESS \\
+\end{longtable}
+
+\protect\phantomsection\label{0a27b4d0-2c19-4bf5-a3fd-f37d8d63156e}
+\section{Revoking and Reissuing Certificates (Step
+8)}\label{revoking-and-reissuing-certificates-step-8}
+
+\subsection{Revoking client1 (Step 8a)}\label{revoking-client1-step-8a}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ /pki/ca}
+\ExtensionTok{./easyrsa}\NormalTok{ revoke client1}
+\ExtensionTok{./easyrsa}\NormalTok{ gen{-}crl}
+\FunctionTok{cat}\NormalTok{ pki/index.txt}
+\ExtensionTok{openssl}\NormalTok{ crl }\AttributeTok{{-}in}\NormalTok{ pki/crl.pem }\AttributeTok{{-}noout} \AttributeTok{{-}text}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={client1 marked R
+(revoked) in index.txt and listed in the CRL
+(S22)}]{screenshots/S22.png}}
+\caption{client1 marked R (revoked) in index.txt and listed in the CRL
+(S22)}
+\end{figure}
+
+The line for client1 in \texttt{index.txt} now starts with \texttt{R}.
+The CRL lists serial \textbf{{[}FILL: serial{]}}, which matches the
+\texttt{client\_serial} logged in S20. \texttt{gen-crl} produces a new
+CRL file signed by the CA, so the server can trust the list.
+
+\subsection{Issuing a new client certificate (Step
+8b)}\label{issuing-a-new-client-certificate-step-8b}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./easyrsa}\NormalTok{ build{-}client{-}full client2 nopass}
+\FunctionTok{mkdir} \AttributeTok{{-}p}\NormalTok{ /shared/client2}
+\FunctionTok{cp}\NormalTok{ pki/ca.crt pki/issued/client2.crt pki/private/client2.key }\DataTypeTok{\textbackslash{}}
+\NormalTok{  /shared/client2/}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={New certificate
+issued for client2 (S23)}]{screenshots/S23.png}}
+\caption{New certificate issued for client2 (S23)}
+\end{figure}
+
+\subsection{Telling the server to reject the old certificate (Step
+8c)}\label{telling-the-server-to-reject-the-old-certificate-step-8c}
+
+Revoking a certificate in easy-rsa only updates the CA\textquotesingle s
+own records. \textbf{NGINX does not know about it until we give it the
+CRL.} We copied the CRL to the server and added one line to the
+configuration:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{ssl\_crl}\NormalTok{ /etc/nginx/}\KeywordTok{ssl}\NormalTok{/mtls/crl.pem}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cp}\NormalTok{ /pki/ca/pki/crl.pem /etc/nginx/ssl/mtls/crl.pem}
+\ExtensionTok{nginx} \AttributeTok{{-}t} \KeywordTok{\&\&} \ExtensionTok{nginx} \AttributeTok{{-}s}\NormalTok{ reload}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={The ssl\_crl
+directive added to the NGINX configuration (S24)}]{screenshots/S24.png}}
+\caption{The ssl\_crl directive added to the NGINX configuration (S24)}
+\end{figure}
+
+Now, during every mTLS connection, NGINX checks the
+client\textquotesingle s certificate serial number against the CRL.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Revoked client1
+rejected; logs show "certificate revoked" (S25)}]{screenshots/S25.png}}
+\caption{Revoked client1 rejected; logs show "certificate revoked"
+(S25)}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={New client2
+accepted; log shows client\_verify=SUCCESS and CN=client2
+(S26)}]{screenshots/S26.png}}
+\caption{New client2 accepted; log shows client\_verify=SUCCESS and
+CN=client2 (S26)}
+\end{figure}
+
+\begin{longtable}[]{@{}lll@{}}
+\caption{Results after enabling the CRL.}\tabularnewline
+\toprule\noalign{}
+& client1, revoked (pcap 05) & client2, new (pcap 06) \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+& client1, revoked (pcap 05) & client2, new (pcap 06) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Client sends Certificate and Certificate Verify & Yes & Yes \\
+TLS handshake completes & Yes & Yes \\
+HTTP result & 400 Bad Request & 200 OK \\
+Error log & 23: certificate revoked & none \\
+Log client\_verify & FAILED: certificate revoked & SUCCESS \\
+\end{longtable}
+
+The two captures look almost the same at the TLS level. The only visible
+difference is the HTTP status code. This is why the server logs are
+needed to prove the rejection was caused by revocation.
+
+Things to keep in mind when using a CRL:
+
+\begin{itemize}
+\tightlist
+\item
+  After \textbf{every} revocation, run \texttt{gen-crl} again, copy the
+  new file and reload NGINX.
+\item
+  A CRL has an expiry date. If it expires, NGINX rejects \textbf{all}
+  client certificates, so it must be renewed regularly.
+\item
+  An alternative is \textbf{OCSP}, where the server asks the CA about a
+  certificate\textquotesingle s status online instead of using a
+  downloaded list.
+\end{itemize}
+
+\protect\phantomsection\label{9aa29239-6b26-42de-8337-d8eb3af5189a}
+\section{Discussion}\label{discussion}
+
+\subsection{How should you protect the PKI setup on the
+server?}\label{how-should-you-protect-the-pki-setup-on-the-server}
+
+The CA\textquotesingle s private key is the most important secret.
+Anyone who has it can create certificates that our server will trust.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Keep the CA away from the web server.} In our lab, the CA
+  files are in a separate Docker volume (\texttt{/pki}) that is not
+  shared with Windows, and NGINX only receives what it needs:
+  \texttt{server.key}, \texttt{ca.crt} and \texttt{crl.pem}. In a real
+  system the CA should run on a separate, ideally offline, machine.
+\item
+  \textbf{Protect the CA key with a passphrase}, as we did with
+  \texttt{build-ca}. For production, a hardware security module (HSM) is
+  better.
+\item
+  \textbf{Restrict file permissions.} Private keys are set to
+  \texttt{chmod\ 600} so only their owner can read them.
+\item
+  \textbf{Clients should generate their own keys} and send only a CSR,
+  so private keys are never copied around.
+\item
+  \textbf{Keep revocation working.} Regenerate the CRL before it
+  expires, or use OCSP.
+\item
+  \textbf{Use short certificate lifetimes, keep backups} of the CA in a
+  safe place, and consider a two-level design (offline root CA and an
+  online intermediate CA).
+\end{itemize}
+
+\subsection{What differences do you observe between standard TLS and
+mTLS
+handshakes?}\label{what-differences-do-you-observe-between-standard-tls-and-mtls-handshakes}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Standard TLS compared with mTLS.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Standard TLS (pcap 01)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mTLS (pcap 04)
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Standard TLS (pcap 01)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mTLS (pcap 04)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Server asks for a client certificate & No & Yes, Certificate Request \\
+Client sends a Certificate & No & Yes (CN=client1) \\
+Client sends Certificate Verify & No & Yes, signed with the
+client\textquotesingle s key \\
+Who is authenticated & Server only & Server and client \\
+Round trips & 1 & Still 1; client\textquotesingle s second flight is
+larger \\
+Client identity visible to eavesdroppers & Not applicable & No,
+encrypted in TLS 1.3 \\
+\end{longtable}
+
+In standard TLS only the client checks who the server is. Any client can
+connect. In mTLS the server also checks the client. The extra messages
+are small, and they fit into the existing round trip, so mTLS is not
+slower in TLS 1.3. In TLS 1.2 the client certificate was sent in clear
+text. In TLS 1.3 it is encrypted, which is why we needed the key log to
+see it. We also saw that NGINX finishes the handshake even when the
+client certificate is missing or revoked, and then reports the problem
+as an HTTP 400 error (pcaps 03 and 05).
+
+\subsection{What might happen if a client configured only for RSA cipher
+suites tries to
+connect?}\label{what-might-happen-if-a-client-configured-only-for-rsa-cipher-suites-tries-to-connect}
+
+The connection fails, because our server only has an \textbf{ECDSA}
+certificate and only allows TLS 1.3. We tested two kinds of RSA-only
+client (pcap 07):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{RSA-only client tests in
+07\_rsa\_only\_client.pcap.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Test
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Client setting
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Server response
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Test
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Client setting
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Server response
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+a & TLS 1.3, only accepts RSA signatures & Alert: Handshake Failure
+(40) \\
+b & TLS 1.2, only RSA cipher suites & Alert: Protocol Version (70) \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Both RSA-only
+connection attempts fail with fatal alerts (S27)}]{screenshots/S27.png}}
+\caption{Both RSA-only connection attempts fail with fatal alerts (S27)}
+\end{figure}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Test a.} In TLS 1.3, cipher suites (such as
+  TLS\_AES\_256\_GCM\_SHA384) no longer say anything about RSA or ECC.
+  The key type is decided by the \textbf{signature\_algorithms}
+  extension instead. The client accepted only RSA signatures, but our
+  server can only sign with ECDSA. With no common choice, the server
+  stopped with a Handshake Failure. Wireshark labels this Client Hello
+  "TLSv1.2" only because the server never replied with a Server Hello.
+  The supported\_versions extension shows it was a TLS 1.3 attempt.
+\item
+  \textbf{Test b.} Suites like \texttt{AES256-SHA256} or
+  \texttt{ECDHE-RSA-...} exist only in TLS 1.2. The server rejected the
+  version before looking at the cipher suites. Even if TLS 1.2 were
+  allowed, these suites need an RSA certificate, so the handshake would
+  still fail.
+\end{itemize}
+
+To support such clients, the server could have \textbf{both} an RSA and
+an ECDSA certificate. NGINX accepts several \texttt{ssl\_certificate}
+lines and picks the right one for each client. Allowing TLS 1.2 would
+lower security, so it should only be done if older clients really need
+it.
+
+\protect\phantomsection\label{86c245ea-03dd-4e35-b01d-f2d1c213beec}
+\section{Discussion}\label{discussion}
+
+\subsection{How should you protect the PKI setup on the
+server?}\label{how-should-you-protect-the-pki-setup-on-the-server}
+
+The CA\textquotesingle s private key is the most important secret.
+Anyone who has it can create certificates that our server will trust.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Keep the CA away from the web server.} In our lab, the CA
+  files are in a separate Docker volume (\texttt{/pki}) that is not
+  shared with Windows, and NGINX only receives what it needs:
+  \texttt{server.key}, \texttt{ca.crt} and \texttt{crl.pem}. In a real
+  system the CA should run on a separate, ideally offline, machine.
+\item
+  \textbf{Protect the CA key with a passphrase}, as we did with
+  \texttt{build-ca}. For production, a hardware security module (HSM) is
+  better.
+\item
+  \textbf{Restrict file permissions.} Private keys are set to
+  \texttt{chmod\ 600} so only their owner can read them.
+\item
+  \textbf{Clients should generate their own keys} and send only a CSR,
+  so private keys are never copied around.
+\item
+  \textbf{Keep revocation working.} Regenerate the CRL before it
+  expires, or use OCSP.
+\item
+  \textbf{Use short certificate lifetimes, keep backups} of the CA in a
+  safe place, and consider a two-level design (offline root CA and an
+  online intermediate CA).
+\end{itemize}
+
+\subsection{What differences do you observe between standard TLS and
+mTLS
+handshakes?}\label{what-differences-do-you-observe-between-standard-tls-and-mtls-handshakes}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Standard TLS compared with mTLS.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Standard TLS (pcap 01)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mTLS (pcap 04)
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Standard TLS (pcap 01)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mTLS (pcap 04)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Server asks for a client certificate & No & Yes, Certificate Request \\
+Client sends a Certificate & No & Yes (CN=client1) \\
+Client sends Certificate Verify & No & Yes, signed with the
+client\textquotesingle s key \\
+Who is authenticated & Server only & Server and client \\
+Round trips & 1 & Still 1; client\textquotesingle s second flight is
+larger \\
+Client identity visible to eavesdroppers & Not applicable & No,
+encrypted in TLS 1.3 \\
+\end{longtable}
+
+In standard TLS only the client checks who the server is. Any client can
+connect. In mTLS the server also checks the client. The extra messages
+are small, and they fit into the existing round trip, so mTLS is not
+slower in TLS 1.3. In TLS 1.2 the client certificate was sent in clear
+text. In TLS 1.3 it is encrypted, which is why we needed the key log to
+see it. We also saw that NGINX finishes the handshake even when the
+client certificate is missing or revoked, and then reports the problem
+as an HTTP 400 error (pcaps 03 and 05).
+
+\subsection{What might happen if a client configured only for RSA cipher
+suites tries to
+connect?}\label{what-might-happen-if-a-client-configured-only-for-rsa-cipher-suites-tries-to-connect}
+
+The connection fails, because our server only has an \textbf{ECDSA}
+certificate and only allows TLS 1.3. We tested two kinds of RSA-only
+client (pcap 07):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{RSA-only client tests in
+07\_rsa\_only\_client.pcap.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Test
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Client setting
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Server response
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Test
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Client setting
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Server response
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+a & TLS 1.3, only accepts RSA signatures & Alert: Handshake Failure
+(40) \\
+b & TLS 1.2, only RSA cipher suites & Alert: Protocol Version (70) \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Both RSA-only
+connection attempts fail with fatal alerts (S27)}]{screenshots/S27.png}}
+\caption{Both RSA-only connection attempts fail with fatal alerts (S27)}
+\end{figure}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Test a.} In TLS 1.3, cipher suites (such as
+  TLS\_AES\_256\_GCM\_SHA384) no longer say anything about RSA or ECC.
+  The key type is decided by the \textbf{signature\_algorithms}
+  extension instead. The client accepted only RSA signatures, but our
+  server can only sign with ECDSA. With no common choice, the server
+  stopped with a Handshake Failure. Wireshark labels this Client Hello
+  "TLSv1.2" only because the server never replied with a Server Hello.
+  The supported\_versions extension shows it was a TLS 1.3 attempt.
+\item
+  \textbf{Test b.} Suites like \texttt{AES256-SHA256} or
+  \texttt{ECDHE-RSA-...} exist only in TLS 1.2. The server rejected the
+  version before looking at the cipher suites. Even if TLS 1.2 were
+  allowed, these suites need an RSA certificate, so the handshake would
+  still fail.
+\end{itemize}
+
+To support such clients, the server could have \textbf{both} an RSA and
+an ECDSA certificate. NGINX accepts several \texttt{ssl\_certificate}
+lines and picks the right one for each client. Allowing TLS 1.2 would
+lower security, so it should only be done if older clients really need
+it.
+
+\end{document}

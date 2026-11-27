@@ -1,0 +1,8 @@
+title: "Project Report: TLS with PKI and Mutual TLS"
+author: "Jettapol Tuetrakul (jt5326@nyu.edu)"
+date: \today
+documentclass: article
+fontsize: 11pt
+papersize: a4
+geometry: "a4paper,margin=2.5cm"
+colorlinks: true
