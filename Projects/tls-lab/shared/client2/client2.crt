@@ -1,0 +1,58 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            06:1e:db:ef:a7:15:26:4e:5e:76:a8:73:23:e0:e0:c5
+        Signature Algorithm: ecdsa-with-SHA384
+        Issuer: CN=Easy-RSA CA
+        Validity
+            Not Before: Nov 30 04:03:25 2026 GMT
+            Not After : Mar  4 04:03:25 2029 GMT
+        Subject: CN=client2
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (384 bit)
+                pub:
+                    04:8f:ba:62:22:cb:fd:1e:52:bd:b0:7f:4e:18:9c:
+                    7b:1f:78:bb:3c:e0:3a:fe:d2:d0:d1:25:2e:e6:2d:
+                    d2:2b:68:cb:fc:4f:40:33:9c:9e:3d:2a:0f:07:d5:
+                    0d:c1:fe:80:bd:a0:94:66:b7:f8:52:33:8e:c9:a1:
+                    94:de:93:c1:c6:0e:6a:2d:1f:88:9d:d6:32:4c:00:
+                    d0:98:87:b6:dc:70:f5:63:8e:9e:37:7f:9d:77:19:
+                    9f:be:59:82:02:82:30
+                ASN1 OID: secp384r1
+                NIST CURVE: P-384
+        X509v3 extensions:
+            X509v3 Basic Constraints: 
+                CA:FALSE
+            X509v3 Subject Key Identifier: 
+                34:AF:F6:37:02:86:91:18:07:A3:3C:EB:C5:78:20:F2:B4:54:8F:E8
+            X509v3 Authority Key Identifier: 
+                keyid:FA:35:7F:B2:58:1F:74:B8:95:3B:5C:CD:FD:AC:71:12:A7:C9:B9:23
+                DirName:/CN=Easy-RSA CA
+                serial:6F:6F:59:38:37:9E:CA:5B:68:20:90:8A:96:5F:8B:5D:98:A7:77:0C
+            X509v3 Extended Key Usage: 
+                TLS Web Client Authentication
+            X509v3 Key Usage: 
+                Digital Signature
+    Signature Algorithm: ecdsa-with-SHA384
+    Signature Value:
+        30:65:02:31:00:ae:ec:80:d2:3e:74:ed:09:26:9b:d8:3a:41:
+        2e:cd:b7:5f:43:9e:b0:ed:44:db:dc:68:f4:b5:06:d9:f5:6b:
+        26:10:1d:27:cd:ec:e0:83:bb:0c:88:19:63:c9:7c:b1:33:02:
+        30:56:90:49:28:8a:cc:2e:16:d1:bb:ab:66:5d:e1:f2:79:4d:
+        31:73:28:73:5a:79:5d:b7:fd:b1:18:c8:ae:85:2f:4b:0f:2a:
+        da:38:38:fc:a3:1e:0e:92:f5:ae:55:e7:70
+-----BEGIN CERTIFICATE-----
+MIICBjCCAYygAwIBAgIQBh7b76cVJk5edqhzI+DgxTAKBggqhkjOPQQDAzAWMRQw
+EgYDVQQDDAtFYXN5LVJTQSBDQTAeFw0yNjExMzAwNDAzMjVaFw0yOTAzMDQwNDAz
+MjVaMBIxEDAOBgNVBAMMB2NsaWVudDIwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAASP
+umIiy/0eUr2wf04YnHsfeLs84Dr+0tDRJS7mLdIraMv8T0AznJ49Kg8H1Q3B/oC9
+oJRmt/hSM47JoZTek8HGDmotH4id1jJMANCYh7bccPVjjp43f513GZ++WYICgjCj
+gaIwgZ8wCQYDVR0TBAIwADAdBgNVHQ4EFgQUNK/2NwKGkRgHozzrxXgg8rRUj+gw
+UQYDVR0jBEowSIAU+jV/slgfdLiVO1zN/axxEqfJuSOhGqQYMBYxFDASBgNVBAMM
+C0Vhc3ktUlNBIENBghRvb1k4N57KW2ggkIqWX4tdmKd3DDATBgNVHSUEDDAKBggr
+BgEFBQcDAjALBgNVHQ8EBAMCB4AwCgYIKoZIzj0EAwMDaAAwZQIxAK7sgNI+dO0J
+JpvYOkEuzbdfQ56w7UTb3Gj0tQbZ9WsmEB0nzezgg7sMiBljyXyxMwIwVpBJKIrM
+LhbRu6tmXeHyeU0xcyhzWnldt/2xGMiuhS9LDyraODj8ox4OkvWuVedw
+-----END CERTIFICATE-----
